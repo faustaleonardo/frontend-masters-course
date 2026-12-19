@@ -1,16 +1,89 @@
-"use client";
+'use client';
 
-import { useGSAP } from "@gsap/react";
-import { useRef } from "react";
+import { useGSAP } from '@gsap/react';
+import { useRef } from 'react';
 
-import { SplitText } from "gsap/all";
-import gsap from "gsap";
+import gsap from 'gsap';
+import { GSDevTools, SplitText } from 'gsap/all';
 gsap.registerPlugin(SplitText);
+gsap.registerPlugin(GSDevTools);
 
 export default function Page() {
   const containerRef = useRef<HTMLDivElement>(null);
 
-  useGSAP(() => {}, { scope: containerRef });
+  useGSAP(
+    () => {
+      SplitText.create('.title', {
+        type: 'words, chars',
+        wordsClass: 'word++', // assign index to index single word
+        charsClass: 'char',
+        mask: 'chars',
+      });
+
+      const tl = gsap.timeline();
+      GSDevTools.create({
+        animation: tl,
+      });
+
+      tl.from('.title .word1 .char', {
+        y: '100%',
+        duration: 0.5,
+        stagger: 0.07,
+        ease: 'circ.out',
+      });
+
+      tl.from(
+        '.title .word2 .char',
+        {
+          x: '-100%',
+          duration: 0.2,
+          stagger: 0.07,
+          ease: 'circ.out',
+        },
+        '-=0.5s', // start animation 0.3s earlier before the before previous animation ends.
+      );
+
+      tl.from(
+        '.tl-dot',
+        {
+          opacity: 0,
+          duration: 0.01,
+          repeat: 10,
+          yoyo: true,
+          repeatDelay: 0.05,
+        },
+        '<',
+      );
+
+      tl.from(
+        '.tl-start',
+        {
+          height: 0,
+        },
+        '<', // start at the same time as previous animation
+      );
+
+      tl.from(
+        '.tl-main',
+        {
+          width: 0,
+        },
+        '<+0.2',
+      );
+
+      tl.from(
+        '.title .word3 .char',
+        {
+          y: '-100%',
+          duration: 0.3,
+          stagger: 0.07,
+          ease: 'circ.out',
+        },
+        '-=0.5s', // start animation 0.3s earlier before the before previous animation ends.
+      );
+    },
+    { scope: containerRef },
+  );
 
   return (
     <div
