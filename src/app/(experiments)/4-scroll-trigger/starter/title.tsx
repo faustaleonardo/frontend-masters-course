@@ -1,30 +1,42 @@
-"use client";
+'use client';
 
-import { useGSAP } from "@gsap/react";
-import { useRef } from "react";
-import { SplitText } from "gsap/all";
-import gsap from "gsap";
+import { useGSAP } from '@gsap/react';
+import gsap from 'gsap';
+import { SplitText } from 'gsap/all';
+import { useControls } from 'leva';
+import { useRef } from 'react';
 
 gsap.registerPlugin(SplitText);
 
 export function TitleSection() {
   const containerRef = useRef<HTMLDivElement>(null);
+
+  const { stagger } = useControls({
+    stagger: {
+      value: 0.1,
+      min: 0,
+      max: 0.9,
+      step: 0.1,
+    },
+  });
+
   useGSAP(
     () => {
-      SplitText.create("h1", {
-        type: "words, chars",
-        wordsClass: "word",
-        mask: "words",
+      SplitText.create('h1', {
+        type: 'words, chars',
+        wordsClass: 'word',
+        mask: 'words',
       });
 
-      gsap.from("h1 .word", {
-        y: "100%",
+      gsap.from('h1 .word', {
+        y: '100%',
         stagger: 0.1,
-        ease: "circ.inOut",
+        ease: 'circ.inOut',
       });
     },
-    { scope: containerRef }
+    { scope: containerRef, dependencies: [stagger], revertOnUpdate: true },
   );
+
   return (
     <div
       ref={containerRef}

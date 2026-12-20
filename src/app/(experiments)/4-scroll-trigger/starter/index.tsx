@@ -2,6 +2,7 @@
 
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
+import { useControls } from 'leva';
 import { useRef } from 'react';
 import { Highlighted1, Highlighted2, Highlighted3 } from './highlights';
 import { TitleSection } from './title';
@@ -23,6 +24,14 @@ export default function Page() {
 
 function DescriptionSection() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const { stagger } = useControls({
+    stagger: {
+      value: 0.1,
+      min: 0,
+      max: 1,
+      step: 0.1,
+    },
+  });
 
   useGSAP(
     () => {
@@ -43,7 +52,7 @@ function DescriptionSection() {
 
       tl.from('path', {
         drawSVG: 0,
-        stagger: 0.1,
+        stagger,
       });
     },
     {
