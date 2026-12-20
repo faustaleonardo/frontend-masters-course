@@ -1,3 +1,3 @@
-import Page from "./starter";
+import Page from './starter';
 
 export default Page;

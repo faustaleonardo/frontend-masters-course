@@ -1,8 +1,8 @@
-import { Montserrat } from "next/font/google";
+import { Montserrat } from 'next/font/google';
 
 const montserrat = Montserrat({
-  subsets: ["latin"],
-  weight: "variable",
+  subsets: ['latin'],
+  weight: 'variable',
 });
 
 export default function Layout({ children }: { children: React.ReactNode }) {
