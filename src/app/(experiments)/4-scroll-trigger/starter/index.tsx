@@ -1,10 +1,15 @@
-"use client";
+'use client';
 
-import { useRef } from "react";
-import { Highlighted1, Highlighted2, Highlighted3 } from "./highlights";
-import { TitleSection } from "./title";
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
+import { useGSAP } from '@gsap/react';
+import gsap from 'gsap';
+import { useRef } from 'react';
+import { Highlighted1, Highlighted2, Highlighted3 } from './highlights';
+import { TitleSection } from './title';
+
+import { DrawSVGPlugin, ScrollTrigger } from 'gsap/all';
+
+gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(DrawSVGPlugin);
 
 export default function Page() {
   return (
@@ -21,16 +26,29 @@ function DescriptionSection() {
 
   useGSAP(
     () => {
-      const tl = gsap.timeline();
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: 'h2',
+          start: 'top center',
+          end: 'bottom center',
+          toggleActions: 'play reverse play reverse',
+          markers: true,
+        },
+      });
 
-      tl.from("h2", {
+      tl.from('h2', {
         opacity: 0,
         duration: 1,
+      });
+
+      tl.from('path', {
+        drawSVG: 0,
+        stagger: 0.1,
       });
     },
     {
       scope: containerRef,
-    }
+    },
   );
 
   return (
@@ -40,11 +58,11 @@ function DescriptionSection() {
     >
       <div className="title-container border-2 border-(--line) p-10 w-full flex items-center justify-center">
         <h2 className="text-[6vh] leading-[1.4] text-center text-balance max-w-7xl">
-          <ScrollTriggerWord /> enables anyone to create{" "}
-          <span className="whitespace-nowrap">jaw-dropping</span>{" "}
+          <ScrollTriggerWord /> enables anyone to create{' '}
+          <span className="whitespace-nowrap">jaw-dropping</span>{' '}
           <ScrollBasedWord /> animations with minimal code. Infinitely flexible.
           Scrub, pin, snap, or just <TriggerAnythingWord /> scroll-related, even
-          if it has nothing to do{" "}
+          if it has nothing to do{' '}
           <span className="whitespace-nowrap">with animation.</span>
         </h2>
       </div>
